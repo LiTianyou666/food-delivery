@@ -1,20 +1,10 @@
-import { addToCart, getDishes } from '../api/api.js';
+import { getDishes } from '../api/api.js';
 import { navigate } from '../utils/router.js';
 import { isAuth, logout, setDishFilter } from '../state/store.js';
 import { renderLoader } from '../components/Loader.js';
 import { renderError } from '../components/ErrorMessage.js';
 import { renderDishCard } from '../components/DishCard.js';
 import { renderPagination } from '../components/Pagination.js';
-import { escapeHtml } from '../utils/helpers.js';
-
-window.addCart = async function(dishId) {
-    try {
-        await addToCart(dishId, 1);
-        alert('Added to cart successfully!');
-    } catch (err) {
-        alert(escapeHtml('Add to cart failed: ' + err.message));
-    }
-};
 
 export function Home() {
     setTimeout(bindLogoutBtn, 0);
@@ -111,7 +101,4 @@ function bindFilterChange() {
     }
     sortSel.addEventListener('change', updateFilter);
     vegCheck.addEventListener('change', updateFilter);
-}
-window.navigate = (path) => {
-    location.hash = path;
 }
