@@ -1,4 +1,3 @@
-// XSS escape, price & date format tools
 export function escapeHtml(str) {
     if (!str) return '';
     return String(str)
