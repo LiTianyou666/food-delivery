@@ -31,7 +31,6 @@ function getCurrentRoute() {
     let current = routes.find(r => r.path === hash);
 
     if (!current) {
-        // 修复：匹配 UUID 格式的ID
         if (/^\/item\/.+$/.test(hash.trim())) {
             const id = hash.split('/')[2];
             return { page: ItemDetail, auth: false, params: { id } };
