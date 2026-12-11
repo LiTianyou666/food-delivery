@@ -36,3 +36,8 @@ export function isBirthDate(val) {
 export function isAddress(val) {
     return val && val.trim().length >= 2;
 }
+
+export function isFutureDate(value) {
+    const date = new Date(value);
+    return !Number.isNaN(date.getTime()) && date.getTime() > Date.now();
+}
