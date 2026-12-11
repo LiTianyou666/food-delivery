@@ -3,14 +3,14 @@ import { navigate } from '../utils/router.js';
 import { renderLoader } from '../components/Loader.js';
 import { renderError } from '../components/ErrorMessage.js';
 import { renderCartItem } from '../components/CartItem.js';
-import { formatPrice, escapeHtml } from '../utils/helpers.js';
+import { formatPrice } from '../utils/helpers.js';
 
 window.removeFromCart = async function(dishId) {
     try {
         await removeFromCart(dishId);
         loadCartData();
     } catch (err) {
-        alert(escapeHtml('Remove failed: ' + err.message));
+        alert('Remove failed: ' + err.message);
     }
 };
 
