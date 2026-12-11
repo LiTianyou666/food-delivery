@@ -2,9 +2,7 @@
 const API_BASE = 'https://food-delivery.int.kreosoft.space/api';
 
 async function request(url, options = {}) {
-    // 直接读取本地存储token，和你最初可用版本逻辑一致，不会出现store同步失效401
     const token = localStorage.getItem('token');
-    // console.log('🔍 Requesting:', url, 'with Token:', token);
 
     const headers = {
         'Content-Type': 'application/json',
@@ -21,12 +19,16 @@ async function request(url, options = {}) {
         body: options.body ? JSON.stringify(options.body) : undefined
     });
 
+    if (response.status === 401 && token) {
+        localStorage.removeItem('token');
+        window.location.hash = '#/login';
+        throw new Error('Session expired, please log in again');
+    }
+
     if (!response.ok) {
-        // 新增状态码+状态文字，报错信息更清晰，友好的错误提示
         throw new Error(`Request failed: ${response.status} ${response.statusText}`);
     }
 
-    // 204无响应内容返回空对象
     if (response.status === 204 || response.headers.get('content-length') === '0') {
         return {};
     }
