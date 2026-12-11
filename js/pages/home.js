@@ -69,7 +69,8 @@ async function loadDishes() {
 
     bindFilterChange();
     try {
-        const params = { page, vegetarian };
+        const params = { page };
+        if (vegetarian) params.vegetarian = true;
         if (sorting) params.sorting = sorting;
         const res = await getDishes(params);
         const dishes = res.dishes || [];
