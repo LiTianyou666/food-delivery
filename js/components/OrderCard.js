@@ -1,6 +1,6 @@
-import { escapeHtml, formatPrice, formatDateTime } from '../utils/helpers.js';
+import { escapeHtml, formatPrice, formatDateTime, orderTimestamp } from '../utils/helpers.js';
 export function renderOrderCard(order) {
-    const createTime = formatDateTime(order.creationTime);
+    const createTime = formatDateTime(orderTimestamp(order));
     const total = formatPrice(order.totalPrice);
     const status = escapeHtml(order.status);
     return `
