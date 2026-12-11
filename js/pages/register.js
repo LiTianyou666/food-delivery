@@ -54,7 +54,6 @@ export function Register() {
 function bindRegForm() {
     const form = document.getElementById('reg-form');
     if (!form) return;
-    // Bind phone mask
     const phoneInput = form.phone;
     bindPhoneMask(phoneInput);
 
