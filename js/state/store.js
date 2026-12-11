@@ -1,4 +1,3 @@
-// Single source of truth global state
 const appState = {
     token: null,
     user: null,
