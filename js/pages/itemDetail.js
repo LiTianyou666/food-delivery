@@ -1,17 +1,7 @@
-import { getDish, addToCart } from '../api/api.js';
+import { getDish } from '../api/api.js';
 import { renderLoader } from '../components/Loader.js';
 import { renderError } from '../components/ErrorMessage.js';
 import { renderDishCard } from '../components/DishCard.js';
-import { escapeHtml } from '../utils/helpers.js';
-
-window.addCart = async function(dishId) {
-    try {
-        await addToCart(dishId, 1);
-        alert('Added to cart successfully!');
-    } catch (err) {
-        alert(escapeHtml('Add to cart failed: ' + err.message));
-    }
-};
 
 export function ItemDetail(params = {}) {
     const dishId = params.id;
