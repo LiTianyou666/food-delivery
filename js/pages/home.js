@@ -83,6 +83,7 @@ async function loadDishes() {
         }
         dishList.innerHTML = dishes.map(item => renderDishCard(item)).join('');
         pageBox.innerHTML = renderPagination(page, totalPages, sorting, vegetarian);
+        bindPageLinks(pageBox);
     } catch (err) {
         dishList.innerHTML = renderError(err.message);
     }
@@ -100,6 +101,16 @@ function bindFilterChange() {
         history.pushState({}, '', `?${qs}`);
         loadDishes();
     }
-    sortSel.addEventListener('change', updateFilter);
-    vegCheck.addEventListener('change', updateFilter);
+    sortSel.onchange = updateFilter;
+    vegCheck.onchange = updateFilter;
+}
+
+function bindPageLinks(pageBox) {
+    pageBox.querySelectorAll('a').forEach((link) => {
+        link.onclick = (event) => {
+            event.preventDefault();
+            history.pushState({}, '', link.getAttribute('href'));
+            loadDishes();
+        };
+    });
 }
