@@ -1,4 +1,3 @@
-// js/api/api.js
 const API_BASE = 'https://food-delivery.int.kreosoft.space/api';
 
 async function request(url, options = {}) {
