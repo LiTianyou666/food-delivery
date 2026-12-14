@@ -27,3 +27,8 @@ export function formatDateTime(isoStr) {
     const d = new Date(isoStr);
     return d.toLocaleString();
 }
+
+export function orderTimestamp(order) {
+    if (!order) return '';
+    return order.creationTime || order.orderTime || '';
+}

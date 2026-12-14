@@ -1,7 +1,7 @@
 import { api } from '../api/api.js';
 import { renderLoader } from '../components/Loader.js';
 import { renderError } from '../components/ErrorMessage.js';
-import { escapeHtml, formatPrice, formatDateTime } from '../utils/helpers.js';
+import { escapeHtml, formatPrice, formatDateTime, orderTimestamp } from '../utils/helpers.js';
 
 export function OrderDetail(params = {}) {
     const orderId = params.id;
@@ -19,7 +19,7 @@ async function loadOrderDetail(id) {
     if (!box) return;
     try {
         const order = await api.getOrderDetail(id);
-        const orderTime = formatDateTime(order.orderTime);
+        const orderTime = formatDateTime(orderTimestamp(order));
         const deliveryTime = formatDateTime(order.deliveryTime);
         const itemsHtml = order.items && order.items.length > 0
             ? order.items.map(item => `
