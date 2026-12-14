@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { escapeHtml, formatPrice, formatDate } from '../js/utils/helpers.js';
+import { escapeHtml, formatPrice, formatDate, orderTimestamp } from '../js/utils/helpers.js';
 
 test('escapeHtml neutralises markup', () => {
     assert.equal(
@@ -19,4 +19,11 @@ test('formatPrice adds the rouble sign', () => {
 test('formatDate prints DD.MM.YYYY', () => {
     assert.equal(formatDate('2026-03-05T12:00:00Z'), '05.03.2026');
     assert.equal(formatDate(''), '');
+});
+
+test('orderTimestamp accepts creationTime and orderTime', () => {
+    assert.equal(orderTimestamp({ creationTime: '2026-12-01T10:00:00Z' }), '2026-12-01T10:00:00Z');
+    assert.equal(orderTimestamp({ orderTime: '2026-12-02T10:00:00Z' }), '2026-12-02T10:00:00Z');
+    assert.equal(orderTimestamp({}), '');
+    assert.equal(orderTimestamp(null), '');
 });
