@@ -6,8 +6,7 @@ const appState = {
         sorting: '',
         vegetarian: false,
         categories: []
-    },
-    cartItems: []
+    }
 };
 
 export function loadStore() {
@@ -22,7 +21,6 @@ export function setToken(token) {
 export function clearToken() {
     appState.token = null;
     appState.user = null;
-    appState.cartItems = [];
     localStorage.removeItem('token');
 }
 
@@ -30,16 +28,8 @@ export function setDishFilter(filterObj) {
     appState.dishFilter = { ...appState.dishFilter, ...filterObj };
 }
 
-export function setCartItems(list) {
-    appState.cartItems = [...list];
-}
-
 export function isAuth() {
     return !!appState.token;
-}
-
-export function getState() {
-    return {...appState};
 }
 
 export const logout = clearToken;
