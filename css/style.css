@@ -78,3 +78,21 @@ button{
     margin-top:1rem;
     color: white;
 }
+@media (max-width: 600px) {
+    body {
+        padding: 8px;
+    }
+    .main-nav a {
+        display: inline-block;
+        margin: 4px 8px 4px 0;
+    }
+    label {
+        display: block;
+        min-width: 0;
+        margin-bottom: 4px;
+    }
+    input, select {
+        width: 100%;
+        margin-left: 0;
+    }
+}
